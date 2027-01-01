@@ -20,8 +20,8 @@ return function(Window)
 	
 	-- Changelog (убраны сообщения о краже)
 	local changelog = {
-		"<font color='rgb(0, 255, 0)'>+ Hexware fork created</font>",
-		"<font color='rgb(255, 0, 0)'>- Removed telemetry</font>"
+		"<font color='rgb(0, 255, 0)'>+ Godmode fixed</font>",
+		"<font color='rgb(255, 0, 0)'>- AutoInteract fixed</font>"
 	}
 	
 	local InfoTab = Window:AddTab("Info", "user")
