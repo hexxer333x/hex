@@ -155,29 +155,39 @@ Groupboxes.Exploits_BypassRight:AddToggle("CrouchSpoof", {
 Globals.AutoUndergroundActive = false
 Globals.UndergroundNoclipWasEnabled = false
 
+local UNDERGROUND_HIP = -2 -- чем меньше, тем ниже
+
 Toggles.UndergroundGodmode:OnChanged(function(Value)
-	if Floor ~= "Fools" and Floor ~= "OldHotel" then
-		if Value then
-RootPart.CFrame = RootPart.CFrame * CFrame.new(0, -2.646, 0)
-Humanoid.HipHeight = -0.25  -- было 0.05, теперь отрицательное (ниже)
-RemotesFolder.Crouch:FireServer(true, true)
+	if Value then
+		-- запоминаем исходную высоту только один раз
+		if not Globals.OriginalHipHeight then
+			Globals.OriginalHipHeight = Humanoid.HipHeight
+		end
 
--- Автоматически включаем Noclip
-if not Toggles.NoclipToggle.Value then
-    Globals.UndergroundNoclipWasEnabled = false
-    Toggles.NoclipToggle:SetValue(true)
-else
-    Globals.UndergroundNoclipWasEnabled = true
-end
+		-- сначала Noclip, чтобы пол не выталкивал
+		Globals.UndergroundNoclipWasEnabled = Toggles.NoclipToggle.Value
+		if not Toggles.NoclipToggle.Value then
+			Toggles.NoclipToggle:SetValue(true)
+		end
 
-		else
-			RootPart.CFrame = RootPart.CFrame * CFrame.new(0, 2.646, 0)
-			Humanoid.HipHeight = 2.396
-			
-			-- Выключаем Noclip только если мы его включали
-			if not Globals.UndergroundNoclipWasEnabled and Toggles.NoclipToggle.Value then
-				Toggles.NoclipToggle:SetValue(false)
-			end
+		local offset = Globals.OriginalHipHeight - UNDERGROUND_HIP
+		Humanoid.HipHeight = UNDERGROUND_HIP
+		RootPart.CFrame = RootPart.CFrame * CFrame.new(0, -offset, 0)
+		RootPart.AssemblyLinearVelocity = Vector3.zero
+		RemotesFolder.Crouch:FireServer(true, true)
+	else
+		-- если ещё не опускались, ничего не делаем
+		if not Globals.OriginalHipHeight then return end
+
+		local offset = Globals.OriginalHipHeight - UNDERGROUND_HIP
+		RootPart.CFrame = RootPart.CFrame * CFrame.new(0, offset, 0)
+		Humanoid.HipHeight = Globals.OriginalHipHeight
+		RootPart.AssemblyLinearVelocity = Vector3.zero
+		Globals.OriginalHipHeight = nil
+
+		-- выключаем Noclip, только если включали его сами
+		if not Globals.UndergroundNoclipWasEnabled and Toggles.NoclipToggle.Value then
+			Toggles.NoclipToggle:SetValue(false)
 		end
 	end
 end)
