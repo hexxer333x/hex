@@ -18,7 +18,7 @@ return function(Window)
 	
 	local LocalPlayer = Services.Players.LocalPlayer
 	
-	-- Changelog (убраны сообщения о краже)
+	-- Changelog 
 	local changelog = {
 		"<font color='rgb(0, 255, 0)'>+ Godmode fixed</font>",
 		"<font color='rgb(255, 0, 0)'>- AutoInteract fixed</font>"
@@ -95,7 +95,7 @@ return function(Window)
 	
 	-- Community Group
 	InfoTab:AddLeftGroupbox("Community"):AddButton("Copy Discord Invite", function()
-		toclipboard("https://discord.gg/BGyQMjVYCb")
+		toclipboard("https://www.youtube.com/watch?v=dQw4w9WgXcQ")
 		Library:Notify("Discord invite copied.")
 	end)
 end
