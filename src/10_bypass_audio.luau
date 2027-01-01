@@ -158,17 +158,18 @@ Globals.UndergroundNoclipWasEnabled = false
 Toggles.UndergroundGodmode:OnChanged(function(Value)
 	if Floor ~= "Fools" and Floor ~= "OldHotel" then
 		if Value then
-			RootPart.CFrame = RootPart.CFrame * CFrame.new(0, -2.646, 0)
-			Humanoid.HipHeight = 0.05
-			RemotesFolder.Crouch:FireServer(true, true)
-			
-			-- Автоматически включаем Noclip
-			if not Toggles.NoclipToggle.Value then
-				Globals.UndergroundNoclipWasEnabled = false
-				Toggles.NoclipToggle:SetValue(true)
-			else
-				Globals.UndergroundNoclipWasEnabled = true
-			end
+RootPart.CFrame = RootPart.CFrame * CFrame.new(0, -2.646, 0)
+Humanoid.HipHeight = -0.25  -- было 0.05, теперь отрицательное (ниже)
+RemotesFolder.Crouch:FireServer(true, true)
+
+-- Автоматически включаем Noclip
+if not Toggles.NoclipToggle.Value then
+    Globals.UndergroundNoclipWasEnabled = false
+    Toggles.NoclipToggle:SetValue(true)
+else
+    Globals.UndergroundNoclipWasEnabled = true
+end
+
 		else
 			RootPart.CFrame = RootPart.CFrame * CFrame.new(0, 2.646, 0)
 			Humanoid.HipHeight = 2.396
